@@ -108,9 +108,12 @@ to data loss.
 If `true`, tags will be highlighted in cyan.
 
 ### linewrap
-Controls the width of the output. Set to `false` if you don't want to
-wrap long lines. Set to `auto` to let `jrnl` automatically determine
-the terminal width.
+Controls the width of the [Pretty and Fancy formats](formats.md#display-formats).
+Set to `auto` to use the terminal width. For Pretty, set to `false` to
+disable wrapping. Fancy uses its default width when this setting is `false`.
+
+Other formats ignore this setting. In particular, Short (`--short` or
+`--format short`) keeps each entry's date and title on a single line.
 
 ### colors
 A dictionary that controls the colors used to display journal entries.
