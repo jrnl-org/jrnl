@@ -115,3 +115,20 @@ jrnl --config-file ~/foo/jrnl/work-config.yaml
 # Use default configuration file (created on first run)
 jrnl
 ```
+
+### Starting with empty journals
+
+`jrnl` stores your entries in journal files or directories, separately from the
+application and its configuration. Reinstalling `jrnl` leaves those entries in
+place. If the first-run setup points to an existing journal, it opens that journal.
+
+1. Run `jrnl --list` before moving your configuration. It lists the paths of
+   the configured journals. Back up the journal files or directories you want
+   to keep and your [configuration file](reference-config-file.md#config-location).
+2. Move the old configuration file out of its usual location. If you also have
+   a legacy `~/.jrnl_config` file, move it as well so `jrnl` cannot load it.
+3. Run `jrnl` to start the first-run setup. When prompted for the journal path,
+   choose a new path, or move the old journal aside before reusing its path.
+
+To keep using your existing setup alongside a new one, use an
+[alternate configuration](#using-an-alternate-config) that points to a new journal.
