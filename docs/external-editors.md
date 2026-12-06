@@ -40,50 +40,27 @@ All editors must be [blocking processes](https://en.wikipedia.org/wiki/Blocking_
 Please see [this section](./privacy-and-security.md#editor-history) about how
 your editor might leak sensitive information and how to mitigate that risk.
 
-## Sublime Text
+## emacs
 
-To use [Sublime Text](https://www.sublimetext.com/), install the command line
-tools for Sublime Text and configure your `jrnl.yaml` like this:
-
-```yaml
-editor: "subl -w"
-```
-
-Note the `-w` flag to make sure `jrnl` waits for Sublime Text to close the
-file before writing into the journal.
-
-## Visual Studio Code
-
-[Visual Studio Code](https://code.visualstudio.com) also requires a flag
-that tells the process to wait until the file is closed before exiting:
+To use `emacs` as your editor, edit the `jrnl` config file (`jrnl.yaml`) like this:
 
 ```yaml
-editor: "code --wait"
+editor: emacsclient -a "" -c
 ```
 
-On Windows, `code` is not added to the path by default, so you'll need to
-enter the full path to your `code.exe` file, or add it to the `PATH` variable.
+When you're done editing the message, save and `C-x #` to close the buffer and stop the emacsclient process.
 
-## MacVim
+## gedit
 
-Also similar to Sublime Text, MacVim must be started with a flag that tells
-the the process to wait until the file is closed before passing control
-back to journal. In the case of MacVim, this is `-f`:
+To use [gedit](https://gedit-text-editor.org/) as your editor, edit the `jrnl` config
+file (`jrnl.yaml`) like this:
 
 ```yaml
-editor: "mvim -f"
+editor: "gedit -w"
 ```
 
-## Vim/Neovim
-
-To use any of the Vim derivatives as editor in Linux, simply set the `editor`
-to the executable:
-
-```yaml
-editor: "vim"
-# or
-editor: "nvim"
-```
+The `-w` (`--wait`) flag tells `gedit` to wait until the file is closed before
+passing control back to `jrnl`.
 
 ## iA Writer
 
@@ -108,6 +85,24 @@ you can find the right string to use by inspecting iA Writer's
 grep -A 1 CFBundleIdentifier /Applications/iA\ Writer.app/Contents/Info.plist
 ```
 
+## MacVim
+
+Also similar to Sublime Text, MacVim must be started with a flag that tells
+the the process to wait until the file is closed before passing control
+back to journal. In the case of MacVim, this is `-f`:
+
+```yaml
+editor: "mvim -f"
+```
+
+## Nano
+
+To use [Nano](https://www.nano-editor.org/), set the editor to its executable. Nano is already a blocking process, so no additional wait flag is needed:
+
+```yaml
+editor: "nano"
+```
+
 ## Notepad++ on Windows
 
 To set [Notepad++](http://notepad-plus-plus.org/) as your editor, edit
@@ -122,27 +117,40 @@ correctly. The `-multiInst -nosession` options will cause `jrnl` to open
 its own Notepad++ window.
 
 
-## emacs
+## Sublime Text
 
-To use `emacs` as your editor, edit the `jrnl` config file (`jrnl.yaml`) like this:
-
-```yaml
-editor: emacsclient -a "" -c
-```
-
-When you're done editing the message, save and `C-x #` to close the buffer and stop the emacsclient process.
-
-## gedit
-
-To use [gedit](https://gedit-text-editor.org/) as your editor, edit the `jrnl` config
-file (`jrnl.yaml`) like this:
+To use [Sublime Text](https://www.sublimetext.com/), install the command line
+tools for Sublime Text and configure your `jrnl.yaml` like this:
 
 ```yaml
-editor: "gedit -w"
+editor: "subl -w"
 ```
 
-The `-w` (`--wait`) flag tells `gedit` to wait until the file is closed before
-passing control back to `jrnl`.
+Note the `-w` flag to make sure `jrnl` waits for Sublime Text to close the
+file before writing into the journal.
+
+## Vim/Neovim
+
+To use any of the Vim derivatives as editor in Linux, simply set the `editor`
+to the executable:
+
+```yaml
+editor: "vim"
+# or
+editor: "nvim"
+```
+
+## Visual Studio Code
+
+[Visual Studio Code](https://code.visualstudio.com) also requires a flag
+that tells the process to wait until the file is closed before exiting:
+
+```yaml
+editor: "code --wait"
+```
+
+On Windows, `code` is not added to the path by default, so you'll need to
+enter the full path to your `code.exe` file, or add it to the `PATH` variable.
 
 ## Other editors
 
