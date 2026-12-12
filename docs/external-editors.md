@@ -108,6 +108,27 @@ you can find the right string to use by inspecting iA Writer's
 grep -A 1 CFBundleIdentifier /Applications/iA\ Writer.app/Contents/Info.plist
 ```
 
+## CodeRunner
+
+On macOS, you can use [CodeRunner](https://coderunnerapp.com/) to write
+entries. Configure your `jrnl.yaml` like this:
+
+```yaml
+editor: "open -b com.krill.CodeRunner -Wn"
+```
+
+`-b` opens the file with the application identified by the bundle
+identifier, and `-Wn` tells the application to wait until it is closed
+before passing control back, and to use a new instance of the application.
+
+If the `com.krill.CodeRunner` bundle identifier is not found on your system,
+you can find the right string to use by inspecting CodeRunner's `Info.plist`
+file in your shell:
+
+```sh
+grep -A 1 CFBundleIdentifier /Applications/CodeRunner.app/Contents/Info.plist
+```
+
 ## Notepad++ on Windows
 
 To set [Notepad++](http://notepad-plus-plus.org/) as your editor, edit
