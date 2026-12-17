@@ -60,11 +60,14 @@ class DayOne(Journal):
                     except KeyError:
                         timezone_name = str(tzlocal.get_localzone())
                         timezone = zoneinfo.ZoneInfo(timezone_name)
-                    date = dict_entry["Creation Date"]
-                    # convert the date to UTC rather than keep messing with
-                    # timezones
-                    if timezone.key != "UTC":
-                        date = date.replace(fold=1) + timezone.utcoffset(date)
+                    # plistlib reads UTC timestamps as naive datetimes. Resolve
+                    # the offset at that instant before storing local wall time.
+                    date = (
+                        dict_entry["Creation Date"]
+                        .replace(tzinfo=datetime.UTC)
+                        .astimezone(timezone)
+                        .replace(tzinfo=None)
+                    )
 
                     entry = Entry(
                         self,
