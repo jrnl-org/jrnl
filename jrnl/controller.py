@@ -62,6 +62,14 @@ def run(args: "Namespace"):
     args = get_journal_name(args, config)
     config = scope_config(config, args.journal_name)
 
+    # Apply Git flags before standalone commands too: import and the other
+    # post-config commands can open and write journals.
+    if args.git_enabled is not None:
+        config["git"] = args.git_enabled
+        config["backup_all_jrnls_with_git"] = args.git_enabled
+        config["auto_pull_from_git_remote_before_edit"] = args.git_enabled
+        config["auto_push_to_git_remote_after_edit"] = args.git_enabled
+
     # Run post-config command now that config is ready
     if callable(args.postconfig_cmd):
         return args.postconfig_cmd(
@@ -69,13 +77,6 @@ def run(args: "Namespace"):
         )
 
     # --- All the standalone commands are now done --- #
-
-    # CLI flags override config for git operations
-    if args.git_enabled is not None:
-        config["git"] = args.git_enabled
-        config["backup_all_jrnls_with_git"] = args.git_enabled
-        config["auto_pull_from_git_remote_before_edit"] = args.git_enabled
-        config["auto_push_to_git_remote_after_edit"] = args.git_enabled
 
     # Get the journal we're going to be working with
     journal = open_journal(args.journal_name, config)
