@@ -27,7 +27,9 @@ def synced_repos(tmp_path: Path, git_identity):
     local.git.add("--", str(journal))
     local.index.commit("initial")
     local.create_remote("origin", remote.git_dir).push("main:main")
-    peer = git.Repo.clone_from(remote.git_dir, tmp_path / "peer")
+    # BDD cleanup can leave a worker in a removed directory. Clone through
+    # the existing Repo so GitPython uses its known working directory.
+    peer = remote.clone(tmp_path / "peer")
     yield local, peer, journal
     peer.close()
     local.close()
@@ -85,7 +87,7 @@ def test_auto_commit_preserves_unrelated_staged_changes(
     unrelated = tmp_path / "journal1.txt"
     unrelated.write_text("private draft\n")
     repo.git.add("--", str(unrelated))
-    journal.write_text("journal update\n")
+    journal.write_bytes(b"journal update\n")
     git_auto_commit(journal)
     assert "journal1.txt" not in repo.head.commit.tree
     assert repo.git.diff("--cached", "--name-only") == "journal1.txt"
