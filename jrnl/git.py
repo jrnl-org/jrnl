@@ -63,9 +63,15 @@ def git_pull(path: Path) -> None:
 
         # Check if remote is a descendant of local (i.e. fast-forwardable)
         if repo.is_ancestor(local_commit, remote_commit):
-            repo.head.reset(remote_commit, index=True, working_tree=True)
+            # A hard reset would discard uncommitted journal entries and
+            # unrelated working-tree changes. Git's fast-forward merge keeps
+            # local edits and refuses updates that would overwrite them.
+            repo.git.merge("--ff-only", remote_commit.hexsha)
             logging.debug("git: fast-forwarded to %s", remote.name)
             print_msg(Message(MsgText.GitPulled, MsgStyle.NORMAL, {"url": remote.url}))
+        elif repo.is_ancestor(remote_commit, local_commit):
+            logging.debug("git: local branch is ahead of %s", remote.name)
+            return
         else:
             logging.warning("git: local and remote have diverged")
             raise JrnlException(
@@ -107,16 +113,16 @@ def git_auto_commit(
         # plain `git add <dir>` stages additions and modifications but skips
         # removals (relevant for folder journals, which delete empty day files).
         # For single files, -A is equivalent to plain git add.
-        repo.git.add("-A", str(path))
+        pathspec = f":(literal){path}"
+        repo.git.add("-A", "--", pathspec)
 
-        # Check for staged changes; handle new repo (no HEAD) separately
-        if repo.head.is_valid():
-            has_staged = bool(repo.index.diff("HEAD"))
-        else:
-            has_staged = bool(repo.index.entries)
+        # Check and commit only this journal. The user's index may already
+        # contain unrelated staged changes, which must remain staged rather
+        # than being included in an automatic commit or push.
+        has_staged = bool(repo.git.diff("--cached", "--name-only", "--", pathspec))
 
         if has_staged:
-            repo.index.commit(message)
+            repo.git.commit("--only", "-m", message, "--", pathspec)
             logging.debug("git: committed changes in %s", repo_dir)
             print_msg(
                 Message(MsgText.GitCommitted, MsgStyle.NORMAL, {"path": repo_dir})

@@ -33,7 +33,7 @@ class TestGitCommitFileJournal:
         repo = git.Repo(tmp_path)
         commits = list(repo.iter_commits())
         assert len(commits) == 1
-        assert commits[0].message == "jrnl CLI: auto-commit"
+        assert commits[0].message.strip() == "jrnl CLI: auto-commit"
 
     def test_commits_subsequent_changes(self, tmp_path: Path, git_author_env):
         journal_file = tmp_path / "journal.txt"
@@ -214,9 +214,8 @@ class TestGitPull:
         with patch("jrnl.git.git.Repo", return_value=mock_repo):
             git_pull(journal_file)
 
-        mock_repo.head.reset.assert_called_once_with(
-            remote_commit, index=True, working_tree=True
-        )
+        mock_repo.git.merge.assert_called_once_with("--ff-only", remote_commit.hexsha)
+        mock_repo.head.reset.assert_not_called()
 
     def test_pull_raises_when_diverged(self, tmp_path: Path, git_author_env):
         journal_file = tmp_path / "journal.txt"
