@@ -8,6 +8,10 @@
 
 - Bug Report [\#2132](https://github.com/jrnl-org/jrnl/issues/2132)
 
+**Documentation:**
+
+- Documentation Change [\#2148](https://github.com/jrnl-org/jrnl/issues/2148)
+
 **Packaging:**
 
 - Update dependency pytest-xdist to v3.9.0 [\#2161](https://github.com/jrnl-org/jrnl/pull/2161) ([renovate[bot]](https://github.com/apps/renovate))
@@ -18,6 +22,7 @@
 
 **Merged pull requests:**
 
+- docs: add CodeRunner to external editors [\#2158](https://github.com/jrnl-org/jrnl/pull/2158) ([rdxrahul12](https://github.com/rdxrahul12))
 - Document which output formats use linewrap [\#2154](https://github.com/jrnl-org/jrnl/pull/2154) ([PedroFlores199](https://github.com/PedroFlores199))
 
 ## [v4.6](https://pypi.org/project/jrnl/v4.6/) (2026-08-07)
