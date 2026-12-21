@@ -14,6 +14,7 @@
 
 **Packaging:**
 
+- Update dependency xmltodict to v1.1.1 [\#2162](https://github.com/jrnl-org/jrnl/pull/2162) ([renovate[bot]](https://github.com/apps/renovate))
 - Update dependency pytest-xdist to v3.9.0 [\#2161](https://github.com/jrnl-org/jrnl/pull/2161) ([renovate[bot]](https://github.com/apps/renovate))
 - Update dependency cryptography to v50.0.2 [\#2160](https://github.com/jrnl-org/jrnl/pull/2160) ([renovate[bot]](https://github.com/apps/renovate))
 - Update dependency python-dateutil to v4 [\#2150](https://github.com/jrnl-org/jrnl/pull/2150) ([renovate[bot]](https://github.com/apps/renovate))
