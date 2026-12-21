@@ -4,9 +4,17 @@
 
 [Full Changelog](https://github.com/jrnl-org/jrnl/compare/v4.6...HEAD)
 
+**Fixed bugs:**
+
+- Bug Report [\#2132](https://github.com/jrnl-org/jrnl/issues/2132)
+
 **Packaging:**
 
 - Update dependency ruff to v0.16.2 [\#2109](https://github.com/jrnl-org/jrnl/pull/2109) ([renovate[bot]](https://github.com/apps/renovate))
+
+**Merged pull requests:**
+
+- Document which output formats use linewrap [\#2154](https://github.com/jrnl-org/jrnl/pull/2154) ([PedroFlores199](https://github.com/PedroFlores199))
 
 ## [v4.6](https://pypi.org/project/jrnl/v4.6/) (2026-08-07)
 
