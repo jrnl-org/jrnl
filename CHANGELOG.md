@@ -10,6 +10,7 @@
 
 **Packaging:**
 
+- Update dependency python-dateutil to v4 [\#2150](https://github.com/jrnl-org/jrnl/pull/2150) ([renovate[bot]](https://github.com/apps/renovate))
 - Update dependency tox to v4.71.1 [\#2119](https://github.com/jrnl-org/jrnl/pull/2119) ([renovate[bot]](https://github.com/apps/renovate))
 - Update dependency ruff to v0.16.2 [\#2109](https://github.com/jrnl-org/jrnl/pull/2109) ([renovate[bot]](https://github.com/apps/renovate))
 
