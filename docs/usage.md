@@ -29,11 +29,13 @@ jrnl today at 3am: I just met Steve Buscemi in a bar! What a nice guy.
 ```
 
 !!! note
-    Shells can interpret characters such as `#`, `*`, and `&` before `jrnl`
-    receives the entry text. Quoting rules depend on the shell. See the
-    [PowerShell examples below](#using-tags). For longer entries, run `jrnl`
-    without arguments and enter your text when prompted, or [use an external
-    editor](./advanced.md).
+    Most shells contain a certain number of reserved characters, such as `#` and
+    `*`. These characters, as well as unbalanced single or double quotation
+    marks, parentheses, and others, likely will cause problems. Although
+    reserved characters can be escaped using `\`, this is not ideal for
+    long-form writing. The solution: first enter `jrnl` and hit `return`. You
+    can then enter the text of your journal entry. Alternatively, you can [use
+    an external editor](./advanced.md).
 
 You can also import an entry directly from a file:
 
@@ -70,15 +72,9 @@ desired tag with the symbol:
 jrnl Had a wonderful day at the @beach with @Tom and @Anna.
 ```
 
-!!! note "Tags in PowerShell"
-    Wrap the entry text in single quotes to pass characters such as `&`
-    literally. When filtering, quote each tag separately because PowerShell
-    otherwise treats an argument starting with `@` as a splatted variable.
-
-    ```powershell
-    jrnl 'Walked along the @beach with Tom & Anna.'
-    jrnl '@beach'
-    ```
+In PowerShell, a word starting with `@` is read as splatting, so put tags in
+quotes there, both when writing (`jrnl 'A day at the @beach.'`) and when
+searching (`jrnl '@beach'`).
 
 Although you can use capitals while tagging an entry, searches by tag are
 case-insensitive.
