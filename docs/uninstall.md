@@ -17,9 +17,10 @@ path, your old entries show up again.
 3. Delete each journal file or folder from that list.
 4. Delete the configuration file. If you have an old `~/.jrnl_config` file
    from an earlier version, delete it too.
-5. If you stored the password of an encrypted journal in your
-   [keychain](encryption.md#storing-passwords-in-your-keychain), remove the
-   `jrnl` entry from it.
+5. If you stored passwords of encrypted journals in your
+   [keychain](encryption.md#storing-passwords-in-your-keychain), remove every
+   `jrnl` entry from it. There is one for each journal, with the journal name
+   as the account or user name.
 
 If you already removed `jrnl` or its configuration file, look for the default
 journal at `~/.local/share/jrnl/journal.txt`, or in `$XDG_DATA_HOME/jrnl/` if
@@ -34,6 +35,7 @@ pipx uninstall jrnl
 ```
 
 To start over without deleting anything, move the configuration file somewhere
-else instead. The next time you run `jrnl`, the first-run setup asks for a
-journal path: choose a new one. You can also keep both setups with an
+else instead, and also `~/.jrnl_config` if you still have it, because `jrnl`
+falls back to that file. The next time you run `jrnl`, the first-run setup asks
+for a journal path: choose a new one. You can also keep both setups with an
 [alternate configuration](advanced.md#using-an-alternate-config).
