@@ -254,6 +254,21 @@ Feature: Custom formats
         | basic_folder.yaml    |
         | basic_dayone.yaml    |
 
+    Scenario Outline: Exporting starred entries to XML
+        Given we use the config "<config_file>"
+        And we use the password "test" if prompted
+        When we run "jrnl --export xml -starred"
+        Then we should get no error
+        And the output should be valid XML
+        And the output should contain "starred="True""
+
+        Examples: configs
+        | config_file          |
+        | basic_onefile.yaml   |
+        | basic_encrypted.yaml |
+        | basic_folder.yaml    |
+        | basic_dayone.yaml    |
+
     Scenario: Exporting to XML single
         Given we use the config "tags.yaml"
         And we use the password "test" if prompted
