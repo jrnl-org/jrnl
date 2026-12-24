@@ -19,21 +19,11 @@ class XMLExporter(JSONExporter):
     extension = "xml"
 
     @classmethod
-    def export_entry(
-        cls, entry: "Entry", doc: minidom.Document | None = None
-    ) -> minidom.Element | str:
+    def export_entry(cls, entry: "Entry") -> str:
         """Returns an XML representation of a single entry."""
-        doc_el = doc or minidom.Document()
-        entry_el = doc_el.createElement("entry")
-        for key, value in cls.entry_to_dict(entry).items():
-            elem = doc_el.createElement(key)
-            elem.appendChild(doc_el.createTextNode(value))
-            entry_el.appendChild(elem)
-        if not doc:
-            doc_el.appendChild(entry_el)
-            return doc_el.toprettyxml()
-        else:
-            return entry_el
+        doc = minidom.Document()
+        doc.appendChild(cls.entry_to_xml(entry, doc))
+        return doc.toprettyxml()
 
     @classmethod
     def entry_to_xml(cls, entry: "Entry", doc: minidom.Document) -> minidom.Element:
