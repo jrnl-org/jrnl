@@ -35,6 +35,7 @@ nav:
   - 'Reference':
     - Command Line: reference-command-line.md
     - Configuration File: reference-config-file.md
+    - Changelog: https://github.com/jrnl-org/jrnl/blob/main/CHANGELOG.md
   - 'Contributing':
     - Contributing to jrnl: contributing.md
 
