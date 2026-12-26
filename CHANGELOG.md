@@ -8,14 +8,21 @@
 
 - Bug Report [\#2132](https://github.com/jrnl-org/jrnl/issues/2132)
 
+**Build:**
+
+- Trim PR test matrix to 7 jobs [\#2169](https://github.com/jrnl-org/jrnl/pull/2169) ([alichtman](https://github.com/alichtman))
+- Stop Changelog workflow failing when PRs merge close together [\#2167](https://github.com/jrnl-org/jrnl/pull/2167) ([alichtman](https://github.com/alichtman))
+
 **Documentation:**
 
 - Documentation Change [\#2148](https://github.com/jrnl-org/jrnl/issues/2148)
 - Add documentation for PowerShell users [\#1977](https://github.com/jrnl-org/jrnl/issues/1977)
 - Documentation Change: Add info on how to remove old data \(like clean install\) [\#1964](https://github.com/jrnl-org/jrnl/issues/1964)
+- Link to the changelog from the docs navigation [\#2168](https://github.com/jrnl-org/jrnl/pull/2168) ([alichtman](https://github.com/alichtman))
 
 **Packaging:**
 
+- Update all dependencies [\#2170](https://github.com/jrnl-org/jrnl/pull/2170) ([alichtman](https://github.com/alichtman))
 - Update dependency xmltodict to v1.1.1 [\#2162](https://github.com/jrnl-org/jrnl/pull/2162) ([renovate[bot]](https://github.com/apps/renovate))
 - Update dependency pytest-xdist to v3.9.0 [\#2161](https://github.com/jrnl-org/jrnl/pull/2161) ([renovate[bot]](https://github.com/apps/renovate))
 - Update dependency cryptography to v50.0.2 [\#2160](https://github.com/jrnl-org/jrnl/pull/2160) ([renovate[bot]](https://github.com/apps/renovate))
@@ -32,6 +39,7 @@
 - Document which output formats use linewrap [\#2154](https://github.com/jrnl-org/jrnl/pull/2154) ([PedroFlores199](https://github.com/PedroFlores199))
 - Document how to uninstall jrnl and remove its data [\#2153](https://github.com/jrnl-org/jrnl/pull/2153) ([PedroFlores199](https://github.com/PedroFlores199))
 - Document PowerShell tag quoting [\#2152](https://github.com/jrnl-org/jrnl/pull/2152) ([PedroFlores199](https://github.com/PedroFlores199))
+- docs: replace `poetry shell` in contributing guide \(removed in Poetry 2.0\) [\#2139](https://github.com/jrnl-org/jrnl/pull/2139) ([adammakled](https://github.com/adammakled))
 - Support Python 3.15 [\#2135](https://github.com/jrnl-org/jrnl/pull/2135) ([daeho-ro](https://github.com/daeho-ro))
 
 ## [v4.6](https://pypi.org/project/jrnl/v4.6/) (2026-08-07)
