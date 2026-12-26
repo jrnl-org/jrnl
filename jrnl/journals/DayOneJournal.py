@@ -167,6 +167,11 @@ class DayOne(Journal):
             )
             os.remove(filename)
 
+    def delete_entries(self, entries_to_delete: list[Entry]) -> None:
+        """Deletes entries, and remembers them so write() removes their files."""
+        super().delete_entries(entries_to_delete)
+        self._deleted_entries.extend(entries_to_delete)
+
     def editable_str(self) -> str:
         """Turns the journal into a string of entries that can be edited
         manually and later be parsed with self.parse_editable_str."""
