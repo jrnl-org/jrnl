@@ -151,6 +151,9 @@ exclude = [".git", ".tox", ".venv", "node_modules"]
 force-single-line = true
 known-first-party = ["jrnl", "tests"]
 
+[tool.ruff.lint.flake8-import-conventions.extend-aliases]
+datetime = "datetime" # keep plain "import datetime" instead of ruff's default "dt"
+
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["F401"] # unused imports
 
