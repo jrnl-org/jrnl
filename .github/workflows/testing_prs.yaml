@@ -37,8 +37,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Every supported Python on Linux, plus the newest on macOS and Windows.
+        # testing_schedule.yaml runs the full matrix weekly.
         python-version: [ '3.11', '3.12', '3.13', '3.14', '3.15' ]
-        os: [ ubuntu-latest, macos-latest, windows-latest ]
+        os: [ ubuntu-latest ]
+        include:
+          - python-version: '3.15'
+            os: macos-latest
+          - python-version: '3.15'
+            os: windows-latest
     steps:
       - run: git config --global core.autocrlf false
       - uses: actions/checkout@v7
