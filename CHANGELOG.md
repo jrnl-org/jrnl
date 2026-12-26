@@ -32,6 +32,7 @@
 - Document which output formats use linewrap [\#2154](https://github.com/jrnl-org/jrnl/pull/2154) ([PedroFlores199](https://github.com/PedroFlores199))
 - Document how to uninstall jrnl and remove its data [\#2153](https://github.com/jrnl-org/jrnl/pull/2153) ([PedroFlores199](https://github.com/PedroFlores199))
 - Document PowerShell tag quoting [\#2152](https://github.com/jrnl-org/jrnl/pull/2152) ([PedroFlores199](https://github.com/PedroFlores199))
+- Support Python 3.15 [\#2135](https://github.com/jrnl-org/jrnl/pull/2135) ([daeho-ro](https://github.com/daeho-ro))
 
 ## [v4.6](https://pypi.org/project/jrnl/v4.6/) (2026-08-07)
 
