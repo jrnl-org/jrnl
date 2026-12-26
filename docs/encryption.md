@@ -121,7 +121,7 @@ decrypt your journal.
 Decrypt a jrnl v2 encrypted journal.
 
 Note: the `cryptography` module must be installed (you can do this with
-something like `pip3 install crytography`)
+something like `pip3 install cryptography`)
 """
 
 import base64
