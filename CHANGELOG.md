@@ -19,6 +19,7 @@
 - Update dependency pytest-xdist to v3.9.0 [\#2161](https://github.com/jrnl-org/jrnl/pull/2161) ([renovate[bot]](https://github.com/apps/renovate))
 - Update dependency cryptography to v50.0.2 [\#2160](https://github.com/jrnl-org/jrnl/pull/2160) ([renovate[bot]](https://github.com/apps/renovate))
 - Update dependency python-dateutil to v4 [\#2150](https://github.com/jrnl-org/jrnl/pull/2150) ([renovate[bot]](https://github.com/apps/renovate))
+- Update dependency python to 3.15 [\#2131](https://github.com/jrnl-org/jrnl/pull/2131) ([renovate[bot]](https://github.com/apps/renovate))
 - Update dependency tox to v4.71.1 [\#2119](https://github.com/jrnl-org/jrnl/pull/2119) ([renovate[bot]](https://github.com/apps/renovate))
 - Update dependency ruff to v0.16.2 [\#2109](https://github.com/jrnl-org/jrnl/pull/2109) ([renovate[bot]](https://github.com/apps/renovate))
 
