@@ -61,8 +61,11 @@ that tells the process to wait until the file is closed before exiting:
 editor: "code --wait"
 ```
 
-On Windows, `code` is not added to the path by default, so you'll need to
-enter the full path to your `code.exe` file, or add it to the `PATH` variable.
+On Windows, add the editor to `PATH` or enter the full path to its executable.
+If Windows can't find a bare command like `code`, jrnl tries `code.cmd` and
+then `code.bat` with the same arguments. This also works for
+`editor: "code-insiders --wait"`. Commands that already include a path or
+file extension are used as written.
 
 ## MacVim
 
