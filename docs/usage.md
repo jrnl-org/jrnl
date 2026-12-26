@@ -29,13 +29,9 @@ jrnl today at 3am: I just met Steve Buscemi in a bar! What a nice guy.
 ```
 
 !!! note
-    Most shells contain a certain number of reserved characters, such as `#` and
-    `*`. These characters, as well as unbalanced single or double quotation
-    marks, parentheses, and others, likely will cause problems. Although
-    reserved characters can be escaped using `\`, this is not ideal for
-    long-form writing. The solution: first enter `jrnl` and hit `return`. You
-    can then enter the text of your journal entry. Alternatively, you can [use
-    an external editor](./advanced.md).
+    The shell can interpret characters such as `#` and `*` before `jrnl` sees
+    them. See [Terminal basics](installation.md#terminal-basics) for quoting
+    examples, or [use an external editor](./external-editors.md) for longer entries.
 
 You can also import an entry directly from a file:
 
