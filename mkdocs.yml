@@ -23,6 +23,7 @@ nav:
   - Overview: overview.md
   - 'User Guide':
     - Quickstart: installation.md
+    - Uninstalling: uninstall.md
     - Basic Usage: usage.md
     - Encryption: encryption.md
     - Journal Types: journal-types.md
