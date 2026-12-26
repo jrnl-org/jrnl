@@ -10,6 +10,12 @@ on:
     tags:
       - 'v*'
 
+# Each run rebuilds the whole unreleased section, so on main only the newest run
+# matters. Tag runs publish releases and must never be cancelled.
+concurrency:
+  group: changelog-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref == 'refs/heads/main' }}
+
 jobs:
   generate:
     if: >
@@ -61,6 +67,11 @@ jobs:
             # Normal build on a branch (no tag)
             echo "::debug::BRANCH: $BRANCH $(git rev-parse "origin/$BRANCH")"
             echo "::debug::GITHUB_SHA: $GITHUB_SHA"
+            if [[ $GITHUB_REF == refs/heads/* ]]; then
+              echo "::notice::$BRANCH has newer commits. Leaving the changelog to their run."
+              echo "SUPERSEDED=true" >> "$GITHUB_ENV"
+              exit 0
+            fi
             echo "::error::$BRANCH has been updated since build started. Aborting changelog."
             exit 1
           fi
@@ -80,6 +91,7 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Prep changelog file (clear out old lines)
+        if: env.SUPERSEDED != 'true'
         run: |
           # delete the top of the changelog up to the correct tag
           tagline=$(grep -n "^## \[${SINCE_TAG}\]" "$FILENAME" | awk '{print $1}' FS=':' | head -1)
@@ -104,6 +116,7 @@ jobs:
           sed -i -e :a -e '/^\n*$/{$d;N;};/\n$/ba' "$FILENAME"
 
       - name: Generate changelog
+        if: env.SUPERSEDED != 'true'
         uses: heinrichreimer/action-github-changelog-generator@v2.4
         with:
           # see: https://github.com/heinrichreimer/action-github-changelog-generator
@@ -127,11 +140,13 @@ jobs:
           author: true
 
       - name: Small fixes
+        if: env.SUPERSEDED != 'true'
         run: |
           # Change unreleased link to correct url
           sed -i 's!https://pypi.org/project/jrnl/HEAD/!https://github.com/jrnl-org/jrnl/!' "$FILENAME"
 
       - name: Diff and consistency check
+        if: env.SUPERSEDED != 'true'
         run: |
           git diff
           if [[ $(grep -c '^# Changelog$' "$FILENAME") != 1 ]]; then
@@ -150,7 +165,16 @@ jobs:
           git config --global user.email "${{ secrets.JRNL_BOT_EMAIL }}"
           git add "$FILENAME"
           git commit -m "Update changelog [ci skip]"
-          git push origin "$BRANCH"
+          if ! git push origin "$BRANCH"; then
+            # Losing a race with another merge is fine on a branch: that merge has
+            # its own run. Any other push failure, or any on a release, is an error.
+            git fetch origin "$BRANCH"
+            if [[ $GITHUB_REF == refs/heads/* && "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]]; then
+              echo "::notice::$BRANCH was updated during this run. Leaving the changelog to the newer run."
+              exit 0
+            fi
+            exit 1
+          fi
 
       - name: Update tag to include changelog
         if: startsWith(github.ref, 'refs/tags/')
