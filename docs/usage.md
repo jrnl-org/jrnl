@@ -72,6 +72,10 @@ desired tag with the symbol:
 jrnl Had a wonderful day at the @beach with @Tom and @Anna.
 ```
 
+In PowerShell, a word starting with `@` is read as splatting, so put tags in
+quotes there, both when writing (`jrnl 'A day at the @beach.'`) and when
+searching (`jrnl '@beach'`).
+
 Although you can use capitals while tagging an entry, searches by tag are
 case-insensitive.
 
