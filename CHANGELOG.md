@@ -11,6 +11,7 @@
 **Documentation:**
 
 - Documentation Change [\#2148](https://github.com/jrnl-org/jrnl/issues/2148)
+- Documentation Change: Add info on how to remove old data \(like clean install\) [\#1964](https://github.com/jrnl-org/jrnl/issues/1964)
 
 **Packaging:**
 
@@ -25,6 +26,7 @@
 
 - docs: add CodeRunner to external editors [\#2158](https://github.com/jrnl-org/jrnl/pull/2158) ([rdxrahul12](https://github.com/rdxrahul12))
 - Document which output formats use linewrap [\#2154](https://github.com/jrnl-org/jrnl/pull/2154) ([PedroFlores199](https://github.com/PedroFlores199))
+- Document how to uninstall jrnl and remove its data [\#2153](https://github.com/jrnl-org/jrnl/pull/2153) ([PedroFlores199](https://github.com/PedroFlores199))
 
 ## [v4.6](https://pypi.org/project/jrnl/v4.6/) (2026-08-07)
 
