@@ -4,9 +4,30 @@
 
 [Full Changelog](https://github.com/jrnl-org/jrnl/compare/v4.6...HEAD)
 
+**Fixed bugs:**
+
+- Bug Report [\#2132](https://github.com/jrnl-org/jrnl/issues/2132)
+
+**Documentation:**
+
+- Documentation Change [\#2148](https://github.com/jrnl-org/jrnl/issues/2148)
+- Documentation Change: Add info on how to remove old data \(like clean install\) [\#1964](https://github.com/jrnl-org/jrnl/issues/1964)
+
 **Packaging:**
 
+- Update dependency xmltodict to v1.1.1 [\#2162](https://github.com/jrnl-org/jrnl/pull/2162) ([renovate[bot]](https://github.com/apps/renovate))
+- Update dependency pytest-xdist to v3.9.0 [\#2161](https://github.com/jrnl-org/jrnl/pull/2161) ([renovate[bot]](https://github.com/apps/renovate))
+- Update dependency cryptography to v50.0.2 [\#2160](https://github.com/jrnl-org/jrnl/pull/2160) ([renovate[bot]](https://github.com/apps/renovate))
+- Update dependency python-dateutil to v4 [\#2150](https://github.com/jrnl-org/jrnl/pull/2150) ([renovate[bot]](https://github.com/apps/renovate))
+- Update dependency python to 3.15 [\#2131](https://github.com/jrnl-org/jrnl/pull/2131) ([renovate[bot]](https://github.com/apps/renovate))
+- Update dependency tox to v4.71.1 [\#2119](https://github.com/jrnl-org/jrnl/pull/2119) ([renovate[bot]](https://github.com/apps/renovate))
 - Update dependency ruff to v0.16.2 [\#2109](https://github.com/jrnl-org/jrnl/pull/2109) ([renovate[bot]](https://github.com/apps/renovate))
+
+**Merged pull requests:**
+
+- docs: add CodeRunner to external editors [\#2158](https://github.com/jrnl-org/jrnl/pull/2158) ([rdxrahul12](https://github.com/rdxrahul12))
+- Document which output formats use linewrap [\#2154](https://github.com/jrnl-org/jrnl/pull/2154) ([PedroFlores199](https://github.com/PedroFlores199))
+- Document how to uninstall jrnl and remove its data [\#2153](https://github.com/jrnl-org/jrnl/pull/2153) ([PedroFlores199](https://github.com/PedroFlores199))
 
 ## [v4.6](https://pypi.org/project/jrnl/v4.6/) (2026-08-07)
 
