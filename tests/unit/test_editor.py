@@ -10,9 +10,47 @@ from unittest.mock import patch
 import pytest
 
 from jrnl.editor import get_template_path
+from jrnl.editor import get_text_from_editor
 from jrnl.editor import read_stdin_text
 from jrnl.editor import read_template_file
 from jrnl.exception import JrnlException
+
+
+@pytest.mark.parametrize("suffixes", [[""], ["", ".cmd"], ["", ".cmd", ".bat"]])
+def test_windows_editor_command_preserves_arguments(suffixes):
+    results = [FileNotFoundError()] * (len(suffixes) - 1) + [0]
+    with (
+        patch("jrnl.editor.on_windows", return_value=True),
+        patch("jrnl.editor.subprocess.call", side_effect=results) as run,
+    ):
+        config = {"editor": "code-insiders --wait", "template": ""}
+        assert get_text_from_editor(config, "entry") == "entry"
+
+    tmpfile = run.call_args_list[0].args[0][-1]
+    assert [call.args[0] for call in run.call_args_list] == [
+        ["code-insiders" + suffix, "--wait", tmpfile] for suffix in suffixes
+    ]
+
+
+@pytest.mark.parametrize(
+    "windows, editor, attempts",
+    [
+        (True, "code", 3),
+        (False, "code", 1),
+        (True, r"C:\bin\code", 1),
+        (True, "./code", 1),
+        (True, "code.exe", 1),
+    ],
+)
+def test_missing_editor_only_retries_bare_windows_commands(windows, editor, attempts):
+    with (
+        patch("jrnl.editor.on_windows", return_value=windows),
+        patch("jrnl.editor.subprocess.call", side_effect=FileNotFoundError) as run,
+        pytest.raises(JrnlException),
+    ):
+        get_text_from_editor({"editor": editor, "template": ""})
+
+    assert run.call_count == attempts
 
 
 @patch(
