@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from pathlib import PureWindowsPath
 
 from jrnl.exception import JrnlException
 from jrnl.messages import Message
@@ -17,6 +18,21 @@ from jrnl.os_compat import split_args
 from jrnl.output import print_msg
 from jrnl.path import absolute_path
 from jrnl.path import get_templates_path
+
+
+def _call_editor(args: list[str]) -> None:
+    try:
+        subprocess.call(args)
+    except FileNotFoundError:
+        # Windows only adds .exe when looking up a bare command.
+        command = PureWindowsPath(args[0])
+        if not on_windows() or command.name != args[0] or command.suffix:
+            raise
+
+        try:
+            subprocess.call([args[0] + ".cmd", *args[1:]])
+        except FileNotFoundError:
+            subprocess.call([args[0] + ".bat", *args[1:]])
 
 
 def get_text_from_editor(config: dict, template: str = "") -> str:
@@ -35,7 +51,7 @@ def get_text_from_editor(config: dict, template: str = "") -> str:
 
         try:
             logging.debug(f"Editor: invoking editor with command {config['editor']}")
-            subprocess.call(split_args(config["editor"]) + [tmpfile])
+            _call_editor(split_args(config["editor"]) + [tmpfile])
         except FileNotFoundError:
             logging.error(f"Editor: misconfigured editor {config['editor']}")
             raise JrnlException(
