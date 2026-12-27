@@ -73,12 +73,20 @@ class DayOne(Journal):
                         starred=dict_entry["Starred"],
                     )
                     entry.uuid = dict_entry["UUID"]
-                    entry._tags = [
-                        self.config["tagsymbols"][0] + tag.lower()
-                        for tag in dict_entry.get("Tags", [])
-                    ]
-                    if entry._tags:
-                        entry._tags.sort()
+                    # DayOne stores tag names without their prefixes. Recover the
+                    # original symbols from the entry text when possible.
+                    tagsymbols = self.config["tagsymbols"]
+                    text_tags = entry.tags
+                    entry._tags = []
+                    for tag in dict_entry.get("Tags", []):
+                        tag = tag.lower()
+                        matches = [
+                            text_tag
+                            for text_tag in text_tags
+                            if text_tag.strip(tagsymbols).replace("_", " ") == tag
+                        ]
+                        entry._tags.extend(matches or [tagsymbols[0] + tag])
+                    entry._tags = sorted(set(entry._tags))
 
                     """Extended DayOne attributes"""
                     # just ignore it if the keys don't exist
