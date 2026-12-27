@@ -313,6 +313,20 @@ Feature: Searching in a journal
         When we run "jrnl @plAy"
         Then the output should contain "2013-05-17 11:39 This entry has tags!"
 
+    Scenario Outline: Searching finds tags with each configured tag symbol
+        Given we use the config "<config_file>"
+        When we run "jrnl --config-override tagsymbols \'#@\' 2020-12-20: #first and @second"
+        When we run "jrnl --config-override tagsymbols \'#@\' '#first'"
+        Then the output should contain "#first and @second"
+        When we run "jrnl --config-override tagsymbols \'#@\' '@second'"
+        Then the output should contain "#first and @second"
+
+        Examples: configs
+        | config_file        |
+        | basic_onefile.yaml |
+        | basic_folder.yaml  |
+        | basic_dayone.yaml  |
+
     Scenario: Loading a sample journal
         Given we use the config "simple.yaml"
         When we run "jrnl -2"
