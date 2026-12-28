@@ -109,3 +109,8 @@ class TestDotNotationToList:
         k = "g.r..h.v"
         k_l = _convert_dots_to_list(k)
         assert len(k_l) == 4
+
+def test_override_value_that_is_not_valid_yaml(minimal_config):
+    overrides = {"config_override": [["timeformat", "%Y-%m-%d %H:%M"]]}
+    apply_overrides(expected_args(overrides), minimal_config)
+    assert minimal_config["timeformat"] == "%Y-%m-%d %H:%M"

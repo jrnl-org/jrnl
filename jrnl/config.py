@@ -10,6 +10,7 @@ from typing import Callable
 
 from rich.pretty import pretty_repr
 from ruamel.yaml import YAML
+from ruamel.yaml import YAMLError
 from ruamel.yaml import constructor
 
 from jrnl import __version__
@@ -53,9 +54,10 @@ def make_yaml_valid_dict(input: list) -> dict:
     # yaml compatible strings are of the form Key:Value
     yamlstr = YAML_SEPARATOR.join(input)
 
-    runtime_modifications = YAML(typ="safe").load(yamlstr)
-
-    return runtime_modifications
+   try:
+       return YAML(typ="safe").load(yamlstr)
+except YAMLError:
+    return {input[0]: input[1]}
 
 
 def save_config(config: dict, alt_config_path: str | None = None) -> None:
