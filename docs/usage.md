@@ -154,6 +154,16 @@ To see entries on a particular date, use `-on`:
 jrnl -on yesterday
 ```
 
+Repeat `-on` to include entries from either date. For example, this shows
+entries from Monday and Friday without including the days between them:
+
+```sh
+jrnl -on 2020-08-24 -on 2020-08-28
+```
+
+With `-and`, an entry must match every supplied date. For example,
+`jrnl -on "August 2020" -and -on 2020-08-28` selects only August 28.
+
 ### Text Search ###
 
 The `-contains` command displays all entries containing the text you enter after it.

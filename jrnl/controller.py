@@ -245,9 +245,6 @@ def _write_in_editor(config: dict, prepopulated_text: str | None = None) -> str:
 
 def _filter_journal_entries(args: "Namespace", journal: "Journal", **kwargs) -> None:
     """Filter journal entries in-place based upon search args"""
-    if args.on_date:
-        args.start_date = args.end_date = args.on_date
-
     if args.today_in_history:
         now = time.parse("now")
         args.day = now.day
@@ -260,6 +257,7 @@ def _filter_journal_entries(args: "Namespace", journal: "Journal", **kwargs) -> 
         year=args.year,
         start_date=args.start_date,
         end_date=args.end_date,
+        on_dates=args.on_date,
         strict=args.strict,
         starred=args.starred,
         tagged=args.tagged,

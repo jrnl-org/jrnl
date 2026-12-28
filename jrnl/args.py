@@ -223,7 +223,11 @@ def parse_args(args: list[str] = []) -> argparse.Namespace:
     )
     reading = parser.add_argument_group("Searching", textwrap.dedent(read_msg))
     reading.add_argument(
-        "-on", dest="on_date", metavar="DATE", help="Show entries on this date"
+        "-on",
+        dest="on_date",
+        action="append",
+        metavar="DATE",
+        help="Show entries matching any supplied date (all dates with -and)",
     )
     reading.add_argument(
         "-today-in-history",

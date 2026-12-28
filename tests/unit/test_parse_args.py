@@ -172,7 +172,7 @@ def test_list_alone():
 
 
 def test_on_date_alone():
-    assert cli_as_dict("-on 'saturday'") == expected_args(on_date="saturday")
+    assert cli_as_dict("-on 'saturday'") == expected_args(on_date=["saturday"])
 
 
 def test_month_alone():

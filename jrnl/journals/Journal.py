@@ -340,13 +340,14 @@ class Journal:
         strict=False,
         contains=[],
         exclude=[],
+        on_dates=None,
     ):
         """Removes all entries from the journal that don't match the filter.
 
         tags is a list of tags, each being a string that starts with one of the
         tag symbols defined in the config, e.g. ["@John", "#WorldDomination"].
 
-        start_date and end_date define a timespan by which to filter.
+        on_dates takes precedence over the start_date and end_date range.
 
         starred limits journal to starred entries
 
@@ -356,8 +357,13 @@ class Journal:
         entry is kept if any tag is present, unless they appear in exclude."""
         self.search_tags = {tag.lower() for tag in tags}
         excluded_tags = {tag.lower() for tag in exclude}
-        end_date = time.parse(end_date, inclusive=True)
-        start_date = time.parse(start_date)
+        if on_dates:
+            ranges = [(time.parse(d), time.parse(d, inclusive=True)) for d in on_dates]
+            match_dates = all if strict else any
+            start_date = end_date = None
+        else:
+            end_date = time.parse(end_date, inclusive=True)
+            start_date = time.parse(start_date)
 
         # If strict mode is on, all tags have to be present in entry
         has_tags = (
@@ -386,6 +392,13 @@ class Journal:
             and (not year or entry.date.year == compare_d.year)
             and (not start_date or entry.date >= start_date)
             and (not end_date or entry.date <= end_date)
+            and (
+                not on_dates
+                or match_dates(
+                    start is not None and end is not None and start <= entry.date <= end
+                    for start, end in ranges
+                )
+            )
             and (not exclude or not excluded(entry.tags))
             and (
                 not contains
