@@ -254,6 +254,44 @@ Feature: Custom formats
         | basic_folder.yaml    |
         | basic_dayone.yaml    |
 
+    Scenario Outline: Exporting starred entries to XML
+        Given we use the config "<config_file>"
+        And we use the password "test" if prompted
+        When we run "jrnl --export xml -starred"
+        Then we should get no error
+        And the output should be valid XML
+        And the output should contain "starred="True""
+
+        Examples: configs
+        | config_file          |
+        | basic_onefile.yaml   |
+        | basic_encrypted.yaml |
+        | basic_folder.yaml    |
+        | basic_dayone.yaml    |
+
+    Scenario Outline: Exporting to an XML file per entry
+        Given we use the config "<config_file>"
+        And we use the password "test" if prompted
+        And we create a cache directory
+        When we run "jrnl 2020-11-21: Short entry. *"
+        And we run "jrnl --format xml --file {cache_dir} -on 2020-11-21"
+        Then we should get no error
+        And the cache should contain the files
+            """
+            2020-11-21_short-entry.xml
+            """
+        And the content of file "2020-11-21_short-entry.xml" in the cache should be
+            """
+            <?xml version="1.0" ?>
+            <entry date="2020-11-21T09:00:00" starred="True">Short entry. </entry>
+            """
+
+        Examples: configs
+        | config_file          |
+        | basic_onefile.yaml   |
+        | basic_encrypted.yaml |
+        | basic_folder.yaml    |
+
     Scenario: Exporting to XML single
         Given we use the config "tags.yaml"
         And we use the password "test" if prompted
