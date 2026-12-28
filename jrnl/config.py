@@ -4,6 +4,8 @@
 import argparse
 import logging
 import os
+from contextlib import suppress
+from io import StringIO
 from typing import TYPE_CHECKING
 from typing import Any
 from typing import Callable
@@ -20,6 +22,7 @@ from jrnl.messages import MsgStyle
 from jrnl.messages import MsgText
 from jrnl.output import list_journals
 from jrnl.output import print_msg
+from jrnl.path import atomic_write
 from jrnl.path import get_config_path
 from jrnl.path import get_default_journal_path
 
@@ -65,12 +68,16 @@ def save_config(config: dict, alt_config_path: str | None = None) -> None:
     yaml = YAML(typ="safe")
     yaml.default_flow_style = False  # prevents collapsing of tree structure
 
-    with open(
-        alt_config_path if alt_config_path else get_config_path(),
-        "w",
-        encoding=YAML_FILE_ENCODING,
-    ) as f:
-        yaml.dump(config, f)
+    # Replace the target of a symlink, keeping the link itself intact.
+    config_path = os.path.realpath(alt_config_path or get_config_path())
+    # A writable directory can allow replacing a read-only file. Check that
+    # we can still open an existing config for writing without truncating it.
+    with suppress(FileNotFoundError):
+        os.close(os.open(config_path, os.O_WRONLY))
+
+    buffer = StringIO(newline=os.linesep)
+    yaml.dump(config, buffer)
+    atomic_write(config_path, buffer.getvalue().encode(YAML_FILE_ENCODING))
 
 
 def get_default_config() -> dict[str, Any]:
