@@ -204,6 +204,34 @@ Feature: Searching in a journal
         | basic_folder.yaml  |
         | basic_dayone.yaml  |
 
+    Scenario Outline: Repeated dates select either day without including the days between
+        Given we use the config "<config_file>"
+        When we run "jrnl -on 2020-09-24 -on 2020-08-29 --short"
+        Then we should get no error
+        And the output should be
+            """
+            2020-08-29 11:11 Entry the first.
+            2020-09-24 09:14 The third entry finally after weeks without writing.
+            """
+
+        Examples: configs
+        | config_file        |
+        | basic_onefile.yaml |
+        | basic_folder.yaml  |
+        | basic_dayone.yaml  |
+
+    Scenario: Repeated dates with -and must match every date
+        Given we use the config "basic_onefile.yaml"
+        When we run "jrnl -on 2020-08-29 -and -on 2020-09-24 --short"
+        Then the output should contain "no entries found"
+
+    Scenario: Repeated dates with overlapping ranges return an entry only once
+        Given we use the config "basic_onefile.yaml"
+        When we run "jrnl -on 'august 2020' -on 2020-08-31 --short"
+        Then the output should contain "2 entries found"
+        When we run "jrnl -on 'august 2020' -and -on 2020-08-31 --short"
+        Then the output should be "2020-08-31 14:32 A second entry in what I hope to be a long series."
+
     Scenario Outline: Searching for dates
         Given we use the config "<config_file>"
         When we run "jrnl -on 2020-08-31 --short"
