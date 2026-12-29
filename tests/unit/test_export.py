@@ -6,8 +6,20 @@ from unittest import mock
 import pytest
 
 from jrnl.exception import JrnlException
+from jrnl.journals import Entry
+from jrnl.journals import Journal
 from jrnl.plugins.fancy_exporter import check_provided_linewrap_viability
+from jrnl.plugins.util import get_tags_count
 from jrnl.plugins.yaml_exporter import YAMLExporter
+
+
+def test_tag_counts_measure_entries_not_occurrences():
+    journal = Journal()
+    journal.entries = [
+        Entry(journal, text="First @work @work"),
+        Entry(journal, text="Second @work @home"),
+    ]
+    assert get_tags_count(journal) == {(2, "@work"), (1, "@home")}
 
 
 @pytest.fixture()
