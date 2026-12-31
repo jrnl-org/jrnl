@@ -1,12 +1,15 @@
 # Copyright © 2012-2023 jrnl contributors
 # License: https://www.gnu.org/licenses/gpl-3.0.html
 
+from textwrap import dedent
 from unittest import mock
 
 import pytest
 
 from jrnl.exception import JrnlException
+from jrnl.journals import Entry
 from jrnl.plugins.fancy_exporter import check_provided_linewrap_viability
+from jrnl.plugins.markdown_exporter import MarkdownExporter
 from jrnl.plugins.yaml_exporter import YAMLExporter
 
 
@@ -30,6 +33,33 @@ class TestFancy:
 
         with pytest.raises(JrnlException):
             check_provided_linewrap_viability(total_linewrap, [content], journal)
+
+
+@pytest.mark.parametrize(
+    "exporter, multifile, heading",
+    [
+        (MarkdownExporter, False, "####"),
+        (MarkdownExporter, True, "##"),
+        (YAMLExporter, True, "##"),
+    ],
+)
+@pytest.mark.parametrize(
+    "code",
+    [
+        "```sh\n# comment\necho hello\n---\n@literal\n```",
+        "~~~~\n~~~\n```\n# still code\n~~~~~",
+    ],
+    ids=["backticks", "tildes"],
+)
+def test_preserve_fenced_code(exporter, multifile, heading, code):
+    journal = mock.Mock(config={"timeformat": "%Y-%m-%d", "tagsymbols": "@"})
+    entry = Entry(journal, text=f"Example\n# Before\n{code}\n---\n# After")
+
+    result = exporter.export_entry(entry, to_multifile=multifile)
+
+    if exporter is YAMLExporter:
+        result = dedent(result.split("body: |", 1)[1].removesuffix("..."))
+    assert f"{heading} Before\n{code}\n---\n{heading} After" in result
 
 
 class TestYaml:

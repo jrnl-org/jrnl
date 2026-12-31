@@ -10,6 +10,7 @@ from jrnl.messages import Message
 from jrnl.messages import MsgStyle
 from jrnl.messages import MsgText
 from jrnl.output import print_msg
+from jrnl.plugins.markdown_exporter import markdown_lines
 from jrnl.plugins.text_exporter import TextExporter
 
 if TYPE_CHECKING:
@@ -43,8 +44,11 @@ class YAMLExporter(TextExporter):
         heading = "#"
         previous_line = ""
         warn_on_heading_level = False
-        for line in body.splitlines(True):
-            if re.match(r"^#+ ", line):
+        for line, fenced in markdown_lines(body):
+            if fenced:
+                newbody += previous_line + line
+                line = ""
+            elif re.match(r"^#+ ", line):
                 """ATX style headings"""
                 newbody = newbody + previous_line + heading + line
                 if re.match(r"^#######+ ", heading + line):

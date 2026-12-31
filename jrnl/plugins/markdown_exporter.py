@@ -3,6 +3,7 @@
 
 import os
 import re
+from collections.abc import Iterator
 from typing import TYPE_CHECKING
 
 from jrnl.messages import Message
@@ -14,6 +15,22 @@ from jrnl.plugins.text_exporter import TextExporter
 if TYPE_CHECKING:
     from jrnl.journals import Entry
     from jrnl.journals import Journal
+
+
+def markdown_lines(body: str) -> Iterator[tuple[str, bool]]:
+    """Yield each line and whether it belongs to a fenced code block."""
+    fence = ""
+    for line in body.splitlines(keepends=True):
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)", line)
+        if fence:
+            # A closing fence must use the same character and be at least as long.
+            if marker and marker[1].startswith(fence) and not marker[2].strip():
+                fence = ""
+            yield line, True
+        else:
+            if marker and (marker[1][0] == "~" or "`" not in marker[2]):
+                fence = marker[1]
+            yield line, bool(fence)
 
 
 class MarkdownExporter(TextExporter):
@@ -38,8 +55,11 @@ class MarkdownExporter(TextExporter):
         newbody = ""
         previous_line = ""
         warn_on_heading_level = False
-        for line in body.splitlines(True):
-            if re.match(r"^#+ ", line):
+        for line, fenced in markdown_lines(body):
+            if fenced:
+                newbody += previous_line + line
+                line = ""
+            elif re.match(r"^#+ ", line):
                 """ATX style headings"""
                 newbody = newbody + previous_line + heading + line
                 if re.match(r"^#######+ ", heading + line):
