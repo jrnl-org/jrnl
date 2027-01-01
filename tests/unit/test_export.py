@@ -48,8 +48,10 @@ class TestFancy:
     [
         "```sh\n# comment\necho hello\n---\n@literal\n```",
         "~~~~\n~~~\n```\n# still code\n~~~~~",
+        "```sh\n```\xa0\n# still code\n@literal\n``` \t",
+        "~~~text\noutput\u2028~~~\n# still code\n@literal\n~~~",
     ],
-    ids=["backticks", "tildes"],
+    ids=["backticks", "tildes", "nonbreaking-space", "line-separator"],
 )
 def test_preserve_fenced_code(exporter, multifile, heading, code):
     journal = mock.Mock(config={"timeformat": "%Y-%m-%d", "tagsymbols": "@"})
@@ -60,6 +62,16 @@ def test_preserve_fenced_code(exporter, multifile, heading, code):
     if exporter is YAMLExporter:
         result = dedent(result.split("body: |", 1)[1].removesuffix("..."))
     assert f"{heading} Before\n{code}\n---\n{heading} After" in result
+
+
+def test_yaml_fence_indentation_after_removing_tags():
+    journal = mock.Mock(config={"timeformat": "%Y-%m-%d", "tagsymbols": "@"})
+    # Removing @one makes the first marker look like a fence in the output.
+    entry = Entry(journal, text="Example\n@one\u2028~~~\na\u2028b\n~~~\na\u2028b\n~~~")
+
+    body = YAMLExporter.export_entry(entry).split("body: |", 1)[1]
+
+    assert "~~~\n\ta\u2028\tb\n\t~~~\n\ta\u2028b\n\t~~~" in body
 
 
 class TestYaml:
