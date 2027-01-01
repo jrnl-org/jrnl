@@ -189,7 +189,20 @@ def upgrade_jrnl(config_path: str) -> None:
     print_msg(Message(MsgText.AllDoneUpgrade, MsgStyle.NORMAL))
 
 
-def is_old_version(config_path: str) -> bool:
+def is_old_version(config_path: str, config: dict | None = None) -> bool:
+    """Identify legacy journals by version, falling back to the config format."""
+    if config is None:
+        config = load_config(config_path)
+
+    version = config.get("version")
+    if version is not None:
+        major_version = str(version).removeprefix("v").split(".", 1)[0]
+        try:
+            return int(major_version) < 2
+        except ValueError:
+            # Retain the original detection method for unrecognized versions.
+            pass
+
     return is_config_json(config_path)
 
 
