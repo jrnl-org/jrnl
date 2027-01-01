@@ -6,45 +6,44 @@ from string import punctuation
 from string import whitespace
 from typing import TYPE_CHECKING
 
-import colorama
-
-from jrnl.os_compat import on_windows
+from rich.color import Color
+from rich.color import ColorParseError
+from rich.style import Style
 
 if TYPE_CHECKING:
     from jrnl.journals import Entry
 
-if on_windows():
-    colorama.init()
-
 
 def is_valid_color(color: object) -> bool:
-    """True if `color` is a string naming a real colorama.Fore attribute
-    (e.g. "red"). Used to guard against missing, typo'd, or wrong-typed
-    color config values before handing them to colorama."""
-    return isinstance(color, str) and hasattr(colorama.Fore, color.upper())
+    """True if `color` is a string naming a valid rich color (e.g. "red",
+    "bright_blue", "#ff0000", "rgb(0, 128, 255)", or "color(123)"). Used to
+    guard against missing, typo'd, or wrong-typed color config values before
+    handing them to rich."""
+    if not isinstance(color, str):
+        return False
+    try:
+        Color.parse(color)
+    except ColorParseError:
+        return False
+    return True
 
 
 def get_color(config: dict, key: str) -> str:
     """Safely looks up config["colors"][key], falling back to "NONE" if the
-    key is missing or its value isn't a valid colorama.Fore color name.
-    Configs created before a given color key existed, hand-edited configs,
-    or configs with a typo'd/wrong-typed color value should mean "don't
-    colorize", not crash."""
+    key is missing or its value isn't a valid rich color. Configs created
+    before a given color key existed, hand-edited configs, or configs with a
+    typo'd/wrong-typed color value should mean "don't colorize", not crash."""
     color = config.get("colors", {}).get(key, "NONE")
     return color if is_valid_color(color) else "NONE"
 
 
 def colorize(string: str, color: str, bold: bool = False) -> str:
-    """Returns the string colored with colorama.Fore.color. If the color set by
-    the user is "NONE" or the color doesn't exist in the colorama.Fore attributes,
-    it returns the string without any modification."""
+    """Returns the string colored with the given rich color. If the color set
+    by the user is "NONE" or is not a valid rich color, it returns the string
+    without any modification."""
     if not is_valid_color(color):
         return string
-    color_escape = getattr(colorama.Fore, color.upper())
-    if not bold:
-        return color_escape + string + colorama.Fore.RESET
-    else:
-        return colorama.Style.BRIGHT + color_escape + string + colorama.Style.RESET_ALL
+    return Style(color=color, bold=bold).render(string)
 
 
 def highlight_tags_with_background_color(

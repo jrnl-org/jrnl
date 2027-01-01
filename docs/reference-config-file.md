@@ -119,10 +119,12 @@ Other formats ignore this setting. In particular, Short (`--short` or
 A dictionary that controls the colors used to display journal entries.
 It has four subkeys, which are: `body`, `date`, `tags`, and `title`.
 
-Current valid values are: `BLACK`, `RED`, `GREEN`, `YELLOW`, `BLUE`,
-`MAGENTA`, `CYAN`, `WHITE`, and `NONE`.
-
-`colorama.Fore` is used for colorization, and you can find the [docs here](https://github.com/tartley/colorama#colored-output).
+Values can be any color supported by [rich](https://rich.readthedocs.io/en/stable/appendix/colors.html):
+color names (`BLACK`, `RED`, `GREEN`, `YELLOW`, `BLUE`, `MAGENTA`, `CYAN`,
+`WHITE`, `BRIGHT_RED`, and many more), 256-color numbers (`color(123)`), hex
+values (`#ff0000`), or RGB values (`rgb(255, 0, 0)`). See rich's
+[color appendix](https://rich.readthedocs.io/en/stable/appendix/colors.html)
+for the complete list of color names.
 
 To disable colored output, set the value to `NONE`.
 

@@ -127,7 +127,7 @@ def scope_config(config: dict, journal_name: str) -> dict:
 
 def verify_config_colors(config: dict) -> bool:
     """
-    Ensures the keys set for colors are valid colorama.Fore attributes, or "None"
+    Ensures the keys set for colors are valid rich colors, or "None"
     :return: True if all keys are set correctly, False otherwise
     """
     all_valid_colors = True
