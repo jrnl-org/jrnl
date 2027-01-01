@@ -1270,14 +1270,14 @@ testing = ["pytest (<5.0) ; python_version < \"3.0\"", "pytest (>=5.0) ; python_
 
 [[package]]
 name = "parsedatetime"
-version = "2.7"
+version = "2.8.1"
 description = "Parse human-readable date/time text."
 optional = false
-python-versions = ">=3.9"
+python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "parsedatetime-2.7-py3-none-any.whl", hash = "sha256:1683fcfccb23392108d51d5bed660863163768080b8bbbe6c7d48cfb573dc144"},
-    {file = "parsedatetime-2.7.tar.gz", hash = "sha256:4f538350c39ab2ee3433bb582dc76ce5bd13b843eedc86ed78f117979692fc0f"},
+    {file = "parsedatetime-2.8.1-py3-none-any.whl", hash = "sha256:22f802c0c457ec5459db3522384d7c38979484a1147284f660c55c0aa957bceb"},
+    {file = "parsedatetime-2.8.1.tar.gz", hash = "sha256:acf4b79fa7869fe6507b706fc252fd7f2f287f91aa95e77b45bc98e7c1798530"},
 ]
 
 [package.extras]
