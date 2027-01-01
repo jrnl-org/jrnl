@@ -10,6 +10,7 @@ from jrnl.messages import Message
 from jrnl.messages import MsgStyle
 from jrnl.messages import MsgText
 from jrnl.output import print_msg
+from jrnl.plugins.markdown_exporter import markdown_lines
 from jrnl.plugins.text_exporter import TextExporter
 
 if TYPE_CHECKING:
@@ -38,13 +39,30 @@ class YAMLExporter(TextExporter):
         # see also Entry.rag_regex
         multi_tag_regex = re.compile(rf"(?u)^\s*([{tagsymbols}][-+*#/\w]+\s*)+$")
 
+        # Only split prose for indentation. Removing tags or Setext underlines
+        # can change which lines look like fences in the transformed text.
+        body_lines: list[str] = []
+
+        def append_prose(text: str) -> None:
+            if body_lines and body_lines[-1].endswith("\r") and text.startswith("\n"):
+                # Removing a line can join a CR and LF across a fence boundary.
+                body_lines[-1] += "\n"
+                text = text[1:]
+            body_lines.extend(text.splitlines(keepends=True))
+
         """Increase heading levels in body text"""
         newbody = ""
         heading = "#"
         previous_line = ""
         warn_on_heading_level = False
-        for line in body.splitlines(True):
-            if re.match(r"^#+ ", line):
+        for line, fenced in markdown_lines(body):
+            if fenced:
+                if newbody or previous_line:
+                    append_prose(newbody + previous_line)
+                    newbody = ""
+                body_lines.append(line)
+                line = ""
+            elif re.match(r"^#+ ", line):
                 """ATX style headings"""
                 newbody = newbody + previous_line + heading + line
                 if re.match(r"^#######+ ", heading + line):
@@ -72,12 +90,14 @@ class YAMLExporter(TextExporter):
 
         # make sure the export ends with a blank line
         if previous_line not in ["\r", "\n", "\r\n", "\n\r"]:
-            newbody = newbody + os.linesep
+            if not newbody and body_lines and not body_lines[-1].endswith(("\r", "\n")):
+                # Terminate the final code line without indenting its newline.
+                body_lines[-1] += os.linesep
+            else:
+                newbody += os.linesep
 
-        # set indentation for YAML body block
-        spacebody = "\t"
-        for line in newbody.splitlines(True):
-            spacebody = spacebody + "\t" + line
+        append_prose(newbody)
+        spacebody = "\t" + "".join("\t" + line for line in body_lines)
 
         if warn_on_heading_level is True:
             print_msg(

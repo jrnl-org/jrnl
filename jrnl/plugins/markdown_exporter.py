@@ -3,6 +3,8 @@
 
 import os
 import re
+from collections.abc import Iterator
+from io import StringIO
 from typing import TYPE_CHECKING
 
 from jrnl.messages import Message
@@ -14,6 +16,26 @@ from jrnl.plugins.text_exporter import TextExporter
 if TYPE_CHECKING:
     from jrnl.journals import Entry
     from jrnl.journals import Journal
+
+
+def markdown_lines(body: str) -> Iterator[tuple[str, bool]]:
+    """Yield each line and whether it belongs to a fenced code block."""
+    fence = ""
+    # Markdown lines end at CR, LF or CRLF. Preserve the original endings.
+    for line in StringIO(body, newline=""):
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)", line)
+        if fence:
+            # Only spaces and tabs may follow the closing marker before a line ending.
+            if marker and marker[1].startswith(fence) and not marker[2].strip(" \t\r"):
+                fence = ""
+            yield line, True
+        elif marker and (marker[1][0] == "~" or "`" not in marker[2]):
+            fence = marker[1]
+            yield line, True
+        else:
+            # Keep existing heading and tag handling outside fenced code.
+            for part in line.splitlines(keepends=True):
+                yield part, False
 
 
 class MarkdownExporter(TextExporter):
@@ -38,8 +60,11 @@ class MarkdownExporter(TextExporter):
         newbody = ""
         previous_line = ""
         warn_on_heading_level = False
-        for line in body.splitlines(True):
-            if re.match(r"^#+ ", line):
+        for line, fenced in markdown_lines(body):
+            if fenced:
+                newbody += previous_line + line
+                line = ""
+            elif re.match(r"^#+ ", line):
                 """ATX style headings"""
                 newbody = newbody + previous_line + heading + line
                 if re.match(r"^#######+ ", heading + line):
