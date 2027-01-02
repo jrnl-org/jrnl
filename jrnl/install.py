@@ -29,6 +29,31 @@ from jrnl.path import home_dir
 from jrnl.prompt import yesno
 from jrnl.upgrade import is_old_version
 
+_NON_RECURSIVE_CONFIG_KEYS = frozenset({"journals"})
+
+
+def _add_missing_config_keys(
+    config_data: dict,
+    default_config: dict,
+    skip_recursion_keys: frozenset[str] = _NON_RECURSIVE_CONFIG_KEYS,
+) -> bool:
+    """Recursively add keys present in default_config that are missing from
+    config_data without overwriting existing values. Returns True if any key
+    was added."""
+    updated = False
+    for key, default_value in default_config.items():
+        if key not in config_data:
+            config_data[key] = default_value
+            updated = True
+        elif (
+            key not in skip_recursion_keys
+            and isinstance(default_value, dict)
+            and isinstance(config_data[key], dict)
+        ):
+            if _add_missing_config_keys(config_data[key], default_value, frozenset()):
+                updated = True
+    return updated
+
 
 def upgrade_config(config_data: dict, alt_config_path: str | None = None) -> None:
     """Checks if there are keys missing in a given config dict, and if so, updates the
@@ -38,16 +63,13 @@ def upgrade_config(config_data: dict, alt_config_path: str | None = None) -> Non
     and current jrnl version, and if so, update the config file accordingly.
     Supply alt_config_path if using an alternate config through --config-file."""
     default_config = get_default_config()
-    missing_keys = set(default_config).difference(config_data)
-    if missing_keys:
-        for key in missing_keys:
-            config_data[key] = default_config[key]
+    missing_keys_added = _add_missing_config_keys(config_data, default_config)
 
     different_version = config_data["version"] != __version__
     if different_version:
         config_data["version"] = __version__
 
-    if missing_keys or different_version:
+    if missing_keys_added or different_version:
         save_config(config_data, alt_config_path)
         config_path = alt_config_path if alt_config_path else get_config_path()
         print_msg(
