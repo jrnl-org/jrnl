@@ -7,6 +7,7 @@ import pytest
 
 from jrnl.args import parse_args
 from jrnl.config import make_yaml_valid_dict
+from jrnl.plugins import EXPORT_FORMATS
 
 
 def cli_as_dict(str):
@@ -146,6 +147,33 @@ def test_import_alone():
     from jrnl.commands import postconfig_import
 
     assert cli_as_dict("--import") == expected_args(postconfig_cmd=postconfig_import)
+
+
+def test_import_with_format_alone():
+    from jrnl.commands import postconfig_import
+
+    assert cli_as_dict("--import --format jrnl") == expected_args(
+        postconfig_cmd=postconfig_import, export="jrnl"
+    )
+
+
+@pytest.mark.parametrize("export_format", EXPORT_FORMATS)
+def test_import_rejects_export_formats(export_format):
+    with pytest.raises(SystemExit) as wrapped_e:
+        cli_as_dict(f"--import --format {export_format}")
+    assert wrapped_e.value.code == 2
+
+
+def test_format_rejects_import_formats_when_exporting():
+    with pytest.raises(SystemExit) as wrapped_e:
+        cli_as_dict("--format jrnl")
+    assert wrapped_e.value.code == 2
+
+
+def test_format_rejects_unknown_format():
+    with pytest.raises(SystemExit) as wrapped_e:
+        cli_as_dict("--format whatformats")
+    assert wrapped_e.value.code == 2
 
 
 def test_file_flag_alone():

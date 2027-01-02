@@ -65,6 +65,36 @@ def parse_not_arg(
     return parsed_args
 
 
+def parse_format_arg(
+    parsed_args: argparse.Namespace, parser: argparse.ArgumentParser
+) -> argparse.Namespace:
+    """
+    `--format` selects an exporter, but `--import` reuses it to select an importer,
+    and the two sets of valid values are almost entirely disjoint. Validating the
+    value here instead of through `choices` lets us say which of the two commands
+    the value is actually invalid for.
+    """
+
+    if not parsed_args.export:
+        return parsed_args
+
+    if parsed_args.postconfig_cmd is postconfig_import:
+        if parsed_args.export not in IMPORT_FORMATS:
+            valid = ", ".join([repr(f) for f in IMPORT_FORMATS])
+            parser.error(
+                f"argument --format: {parsed_args.export!r} cannot be used with "
+                f"--import (choose from {valid})"
+            )
+    elif parsed_args.export not in EXPORT_FORMATS:
+        valid = ", ".join([repr(f) for f in EXPORT_FORMATS])
+        parser.error(
+            f"argument --format: invalid choice: {parsed_args.export!r} "
+            f"(choose from {valid})"
+        )
+
+    return parsed_args
+
+
 def parse_args(args: list[str] = []) -> argparse.Namespace:
     """
     Argument parsing that is doable before the config is available.
@@ -346,7 +376,6 @@ def parse_args(args: list[str] = []) -> argparse.Namespace:
         "--format",
         metavar="TYPE",
         dest="export",
-        choices=EXPORT_FORMATS,
         help=f"""
         Display selected entries in an alternate format.
 
@@ -362,7 +391,6 @@ def parse_args(args: list[str] = []) -> argparse.Namespace:
         "--export",
         metavar="TYPE",
         dest="export",
-        choices=EXPORT_FORMATS,
         help=argparse.SUPPRESS,
     )
     exporting.add_argument(
@@ -452,5 +480,6 @@ def parse_args(args: list[str] = []) -> argparse.Namespace:
     args = [num.sub(r"-n \1", arg) for arg in args]
     parsed_args = parser.parse_intermixed_args(args)
     parsed_args = parse_not_arg(args, parsed_args, parser)
+    parsed_args = parse_format_arg(parsed_args, parser)
 
     return parsed_args
